@@ -1,0 +1,246 @@
+/* ===========================================================
+   全站样式（全局生效）
+   想换配色，只改下面 :root 里这几个变量就够了，不用动其他文件
+   =========================================================== */
+
+:root {
+  /* 暖色纸质风：米白底 + 深褐字 + 赭石色强调 */
+  --bg: #fbf8f3;
+  --text: #2b2724;
+  --text-muted: #8a8078;
+  --accent: #b4552d;
+  --border: #e8e0d4;
+  --code-bg: #f1eade;
+
+  /* 代码高亮用的几个颜色 */
+  --code-keyword: #b4552d;
+  --code-string: #5f7a3a;
+  --code-number: #9a6b1f;
+  --code-comment: #9a9188;
+  --code-function: #2f6f8f;
+  --code-attr: #8b5e3c;
+}
+
+/* 系统是深色时，只替换这一组变量，其余样式自动跟着变 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1a18;
+    --text: #e9e4dc;
+    --text-muted: #9b938a;
+    --accent: #e2895e;
+    --border: #322e2a;
+    --code-bg: #262320;
+
+    --code-keyword: #e2895e;
+    --code-string: #a8c47f;
+    --code-number: #d9b06a;
+    --code-comment: #7d766e;
+    --code-function: #7fb6cf;
+    --code-attr: #d0a07a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  /* 点目录跳转时平滑滚动 */
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 标题用衬线字体，正文用无衬线，读起来更像纸书 */
+h1,
+h2,
+h3 {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', 'SimSun', serif;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.75;
+}
+
+code {
+  font-family: Consolas, Monaco, 'Courier New', monospace;
+}
+
+/* ===========================================================
+   Markdown 正文排版
+   这些样式作用在 v-html 生成的标签上，所以必须写在这里（全局），
+   写在组件的 scoped 样式里会被作用域限制住
+   =========================================================== */
+
+.markdown-body h2 {
+  margin: 40px 0 14px;
+  font-size: 22px;
+  /* 从目录跳过来时，标题不要紧贴视口顶端 */
+  scroll-margin-top: 24px;
+}
+
+.markdown-body h3 {
+  margin: 28px 0 10px;
+  font-size: 18px;
+  scroll-margin-top: 24px;
+}
+
+.markdown-body p {
+  margin: 16px 0;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 16px 0;
+  padding-left: 24px;
+}
+
+.markdown-body li {
+  margin: 6px 0;
+}
+
+.markdown-body code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--code-bg);
+  font-size: 0.9em;
+}
+
+.markdown-body pre {
+  margin: 20px 0;
+  padding: 16px 18px;
+  border-radius: 8px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.markdown-body pre code {
+  padding: 0;
+  background: none;
+}
+
+.markdown-body blockquote {
+  margin: 20px 0;
+  padding: 2px 18px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  margin: 20px 0;
+  width: 100%;
+}
+
+.markdown-body th,
+.markdown-body td {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.markdown-body th {
+  background: var(--code-bg);
+}
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.markdown-body hr {
+  margin: 32px 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* ===========================================================
+   代码高亮（highlight.js 输出的 span 类名）
+   没引入现成主题，而是用上面那几个变量自己配，
+   这样浅色/深色两种模式共用一套规则
+   =========================================================== */
+
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-comment);
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-doctag {
+  color: var(--code-keyword);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--code-string);
+}
+
+.hljs-number,
+.hljs-symbol {
+  color: var(--code-number);
+}
+
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  color: var(--code-function);
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable {
+  color: var(--code-attr);
+}
+
+.hljs-name,
+.hljs-tag,
+.hljs-selector-class,
+.hljs-selector-id {
+  color: var(--code-keyword);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 600;
+}
+
+/* 窄屏（手机）上收一下字号和留白 */
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .markdown-body h2 {
+    margin-top: 32px;
+    font-size: 20px;
+  }
+}
