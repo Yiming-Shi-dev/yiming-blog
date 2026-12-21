@@ -1,0 +1,12 @@
+# 仓库里统一用 LF 换行，避免 Windows / macOS 交叉开发时整文件被标成「已修改」
+* text=auto eol=lf
+
+# 图片等二进制文件不做换行符转换
+*.ico binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.woff binary
+*.woff2 binary
