@@ -65,7 +65,13 @@ summary: 一句话摘要，显示在首页列表里
 
 ## 部署
 
-### 1. 构建
+### 0. Netlify 一键部署（当前采用的方式）
+
+仓库里已经有 [netlify.toml](netlify.toml)，构建命令、产物目录、Node 版本都写在里面了，Netlify 导入仓库后直接按它执行，网页里**不需要手填任何构建配置**。
+
+操作顺序：Netlify 用 GitHub 账号登录 → Add new site → Import an existing project → 选 GitHub → 选中本仓库 → Deploy。之后每次 `git push` 到 `main` 都会自动重新构建发布。
+
+### 1. 手动构建
 
 ```sh
 npm run build

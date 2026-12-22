@@ -1,0 +1,9 @@
+# Netlify 部署配置：仓库里放了这个文件，站点设置就会按这里的来，不用在网页里手填
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# 必须钉住 Node 版本：package.json 的 engines 要求 ^22.18.0 || >=24.12.0
+# Netlify 默认版本可能低于这个要求，会导致构建失败
+[build.environment]
+  NODE_VERSION = "22"
