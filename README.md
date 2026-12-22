@@ -79,23 +79,25 @@ npm run build
 
 解决办法：让服务器把所有找不到的路径都返回 `index.html`，交给前端路由处理。
 
-Nginx：
-
-```nginx
-location / {
-  try_files $uri $uri/ /index.html;
-}
-```
-
-Netlify：在 `public/` 下新建 `_redirects` 文件，内容一行：
+项目已经内置了对应文件 [public/_redirects](public/_redirects)，构建时会自动复制到 `dist/_redirects`，内容就是一行：
 
 ```
 /*  /index.html  200
 ```
 
-Vercel：导入项目时框架预设选 Vite，默认已包含回退规则。
+**所以：**
 
-GitHub Pages：把 `dist/index.html` 复制一份命名为 `404.html` 作为回退；另外它是子路径部署，需要按下一节设置 `base`。
+- **Netlify / Cloudflare Pages**：直接上传 `dist/` 就能用，`_redirects` 会被平台自动读取，无需额外配置。
+- **Vercel**：导入时框架预设选 Vite，默认已包含回退规则。
+- **自己的服务器（Nginx）**：`_redirects` 文件对 Nginx 无效，需要在站点配置里手写：
+
+  ```nginx
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+  ```
+
+- **GitHub Pages**：把 `dist/index.html` 复制一份命名为 `404.html` 作为回退；另外它是子路径部署，需要按下一节设置 `base`。
 
 ### 3. 部署到子路径时
 

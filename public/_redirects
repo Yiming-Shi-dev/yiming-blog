@@ -1,0 +1,4 @@
+# Netlify / Cloudflare Pages 等平台会自动读取这个文件
+# 作用：任何找不到的路径都返回 index.html（状态码 200），交给前端路由处理
+# 没有这一行，直接打开或刷新 /article/hello-world 会得到 404
+/*  /index.html  200
