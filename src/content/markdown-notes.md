@@ -2,6 +2,7 @@
 title: 关于 Markdown 的几点笔记
 date: 2026-12-15
 summary: 常用语法速查，顺便说清楚 frontmatter 是什么。
+tags: 写作, Markdown
 ---
 
 ## frontmatter 是什么
