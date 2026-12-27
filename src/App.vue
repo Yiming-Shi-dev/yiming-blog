@@ -6,8 +6,8 @@ import { RouterLink, RouterView } from 'vue-router'
 <template>
   <header class="site-header">
     <div class="wrap">
-      <RouterLink to="/" class="site-title">我的博客</RouterLink>
-      <p class="site-tagline">记录学到的东西</p>
+      <RouterLink to="/" class="site-title">一鸣随笔</RouterLink>
+      <p class="site-tagline">随手记录心得</p>
     </div>
   </header>
 
@@ -18,7 +18,7 @@ import { RouterLink, RouterView } from 'vue-router'
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">© 2026 我的博客</div>
+    <div class="wrap">© 2026 一鸣随笔</div>
   </footer>
 </template>
 

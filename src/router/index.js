@@ -32,7 +32,7 @@ const router = createRouter({
   },
 })
 
-const SITE_NAME = '我的博客'
+const SITE_NAME = '一鸣随笔'
 
 // 每次路由切换完成后，顺手改浏览器标签页上的标题
 router.afterEach((to) => {
