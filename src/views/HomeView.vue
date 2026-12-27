@@ -137,7 +137,10 @@ function resetFilters() {
   border-color: var(--accent);
 }
 
-.tag-active {
+/* 选中态：提高优先级（.tag.tag-active 比 .tag:hover 更高），
+   并覆盖「选中 + 悬停」的情况，否则白字会被悬停规则改成赭石色，和底色一样就隐形了 */
+.tag.tag-active,
+.tag.tag-active:hover {
   color: #fff;
   background: var(--accent);
   border-color: var(--accent);
