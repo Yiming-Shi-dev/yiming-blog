@@ -5,9 +5,12 @@ import { RouterLink, RouterView } from 'vue-router'
 
 <template>
   <header class="site-header">
-    <div class="wrap">
-      <RouterLink to="/" class="site-title">一鸣随笔</RouterLink>
-      <p class="site-tagline">随手记录心得</p>
+    <div class="wrap header-inner">
+      <div>
+        <RouterLink to="/" class="site-title">一鸣随笔</RouterLink>
+        <p class="site-tagline">随手记录心得</p>
+      </div>
+      <img src="/images/avatar.jpg" alt="一鸣的头像" class="avatar" />
     </div>
   </header>
 
@@ -27,6 +30,22 @@ import { RouterLink, RouterView } from 'vue-router'
 .site-header {
   border-bottom: 1px solid var(--border);
   padding: 32px 0 24px;
+}
+
+/* 页头一行：左侧站名+副标题，右侧头像，两端对齐 */
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 圆形头像：方形图自动裁成圆，object-fit 保证不变形 */
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border);
 }
 
 .site-title {
