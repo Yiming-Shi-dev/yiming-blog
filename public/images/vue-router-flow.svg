@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" font-family="system-ui, 'Microsoft YaHei', sans-serif">
+  <rect width="760" height="200" rx="12" fill="#fbf8f3"/>
+  <text x="30" y="36" font-size="15" fill="#8a7f76">路由一次跳转背后发生了什么</text>
+
+  <!-- 四个步骤 -->
+  <g>
+    <rect x="30" y="70" width="150" height="70" rx="10" fill="#ffffff" stroke="#b4552d" stroke-width="2"/>
+    <text x="105" y="100" font-size="14" fill="#2b2724" text-anchor="middle" font-weight="600">① 地址栏</text>
+    <text x="105" y="122" font-size="12" fill="#8a7f76" text-anchor="middle">/article/xxx</text>
+  </g>
+  <g>
+    <rect x="220" y="70" width="150" height="70" rx="10" fill="#ffffff" stroke="#b4552d" stroke-width="2"/>
+    <text x="295" y="100" font-size="14" fill="#2b2724" text-anchor="middle" font-weight="600">② 查路由表</text>
+    <text x="295" y="122" font-size="12" fill="#8a7f76" text-anchor="middle">routes 里找匹配</text>
+  </g>
+  <g>
+    <rect x="410" y="70" width="150" height="70" rx="10" fill="#ffffff" stroke="#b4552d" stroke-width="2"/>
+    <text x="485" y="100" font-size="14" fill="#2b2724" text-anchor="middle" font-weight="600">③ RouterView</text>
+    <text x="485" y="122" font-size="12" fill="#8a7f76" text-anchor="middle">决定渲染位置</text>
+  </g>
+  <g>
+    <rect x="600" y="70" width="130" height="70" rx="10" fill="#b4552d"/>
+    <text x="665" y="100" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="600">④ 组件上屏</text>
+    <text x="665" y="122" font-size="12" fill="#f5e6da" text-anchor="middle">不刷新整页</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#b4552d" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M184 105 H212 M204 99 L212 105 L204 111"/>
+    <path d="M374 105 H402 M394 99 L402 105 L394 111"/>
+    <path d="M564 105 H592 M584 99 L592 105 L584 111"/>
+  </g>
+
+  <text x="30" y="175" font-size="12" fill="#8a7f76">整张图里没有一次「浏览器重新加载」，这就是单页应用。</text>
+</svg>
