@@ -1,0 +1,364 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1200 800"
+  width="1200"
+  height="800"
+  font-family="WenQuanYi Micro Hei, 'Microsoft YaHei', sans-serif"
+>
+  <defs>
+    <!-- 天空渐变：黄昏偏青蓝，提瓦特常见的清透天空 -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3a6b" />
+      <stop offset="32%" stop-color="#3f74b8" />
+      <stop offset="62%" stop-color="#89bbdd" />
+      <stop offset="85%" stop-color="#d9e9ea" />
+      <stop offset="100%" stop-color="#f3e2c7" />
+    </linearGradient>
+
+    <!-- 远山渐变 -->
+    <linearGradient id="farMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7d9ec4" />
+      <stop offset="100%" stop-color="#a8c3d6" />
+    </linearGradient>
+    <linearGradient id="midMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e7099" />
+      <stop offset="100%" stop-color="#6d92b3" />
+    </linearGradient>
+    <linearGradient id="nearMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f4a6b" />
+      <stop offset="100%" stop-color="#40617f" />
+    </linearGradient>
+
+    <!-- 草地渐变 -->
+    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7cc35a" />
+      <stop offset="45%" stop-color="#4e9c43" />
+      <stop offset="100%" stop-color="#2f6b31" />
+    </linearGradient>
+
+    <!-- 水面渐变 -->
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9fd0e0" />
+      <stop offset="40%" stop-color="#4d9cc0" />
+      <stop offset="100%" stop-color="#1f5c86" />
+    </linearGradient>
+
+    <!-- 风元素光晕 -->
+    <radialGradient id="anemoGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8ff0d0" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#3fd6b0" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#3fd6b0" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 月光光晕 -->
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffdf2" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#fdf3cf" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#fdf3cf" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 神之眼光晕 -->
+    <radialGradient id="visionGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a8f0e0" stop-opacity="1" />
+      <stop offset="40%" stop-color="#4fd8b8" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#4fd8b8" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- 云朵柔化 -->
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+    <filter id="glowBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+  </defs>
+
+  <!-- ===== 天空 ===== -->
+  <rect width="1200" height="620" fill="url(#skyGrad)" />
+
+  <!-- 星空（左上角尚未褪去的星） -->
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="120" cy="70" r="1.6" />
+    <circle cx="240" cy="45" r="1.1" />
+    <circle cx="360" cy="95" r="1.4" />
+    <circle cx="500" cy="55" r="1" />
+    <circle cx="80" cy="150" r="1.2" />
+    <circle cx="300" cy="140" r="0.9" />
+    <circle cx="430" cy="110" r="1.3" />
+    <circle cx="620" cy="80" r="1" />
+    <circle cx="190" cy="105" r="0.8" />
+  </g>
+
+  <!-- 月亮 -->
+  <circle cx="960" cy="130" r="86" fill="url(#moonGlow)" />
+  <circle cx="960" cy="130" r="34" fill="#fffdf3" />
+  <circle cx="946" cy="120" r="7" fill="#e8e3c8" opacity="0.5" />
+  <circle cx="975" cy="145" r="5" fill="#e8e3c8" opacy="0.4" opacity="0.4" />
+  <circle cx="968" cy="112" r="4" fill="#e8e3c8" opacity="0.35" />
+
+  <!-- 云层 -->
+  <g opacity="0.85">
+    <path
+      d="M120,220 Q150,195 190,205 Q215,180 255,198 Q300,190 310,220 Q330,245 295,252 L145,252 Q110,248 120,220 Z"
+      fill="#ffffff"
+      filter="url(#softBlur)"
+    />
+    <path
+      d="M620,170 Q655,145 700,158 Q730,135 768,155 Q812,150 820,180 Q838,205 800,210 L650,210 Q612,205 620,170 Z"
+      fill="#ffffff"
+      opacity="0.9"
+      filter="url(#softBlur)"
+    />
+    <path
+      d="M380,300 Q410,282 442,292 Q466,276 492,292 Q520,290 524,310 Q536,328 506,332 L400,332 Q372,328 380,300 Z"
+      fill="#f4f9fb"
+      opacity="0.75"
+      filter="url(#softBlur)"
+    />
+  </g>
+
+  <!-- 飞鸟 -->
+  <g stroke="#2c4358" stroke-width="2" fill="none" opacity="0.6" stroke-linecap="round">
+    <path d="M520,150 Q530,142 540,150 Q550,142 560,150" />
+    <path d="M570,175 Q578,169 586,175 Q594,169 602,175" />
+    <path d="M485,185 Q492,180 499,185 Q506,180 513,185" />
+  </g>
+
+  <!-- ===== 远山层 ===== -->
+  <path
+    d="M0,430 L0,360 L90,300 L170,350 L250,285 L340,355 L430,295 L520,360 L610,300 L710,365 L800,305 L900,360 L1000,300 L1100,355 L1200,310 L1200,430 Z"
+    fill="url(#farMtn)"
+    opacity="0.75"
+  />
+  <path
+    d="M0,440 L0,390 L110,330 L200,395 L300,335 L400,400 L500,340 L600,405 L700,345 L820,410 L930,350 L1040,405 L1140,350 L1200,385 L1200,440 Z"
+    fill="url(#midMtn)"
+    opacity="0.9"
+  />
+  <!-- 雪山峰顶 -->
+  <g fill="#f2f7fa" opacity="0.92">
+    <path d="M250,285 L268,308 L258,312 L278,332 L240,312 L231,316 Z" />
+    <path d="M800,305 L818,328 L808,332 L828,352 L790,332 L781,336 Z" />
+    <path d="M1000,300 L1016,320 L1008,324 L1026,342 L992,324 L984,328 Z" />
+  </g>
+
+  <!-- ===== 近山与浮空岛（原神标志性元素）===== -->
+  <path
+    d="M0,470 L0,420 L130,440 L240,400 L360,445 L470,410 L580,455 L700,420 L820,460 L940,425 L1060,465 L1200,435 L1200,470 Z"
+    fill="url(#nearMtn)"
+  />
+
+  <!-- 浮空岛 -->
+  <g transform="translate(880,250)">
+    <ellipse cx="0" cy="34" rx="78" ry="14" fill="#2f5a48" opacity="0.35" />
+    <path
+      d="M-72,18 Q-40,-14 0,-18 Q42,-14 72,18 Q40,34 0,38 Q-40,34 -72,18 Z"
+      fill="#5f9e52"
+    />
+    <path d="M-72,18 Q-40,32 0,36 Q40,32 72,18 Q46,44 0,50 Q-46,44 -72,18 Z" fill="#7b6244" />
+    <path d="M-30,32 L-20,54 L-6,40 L4,58 L16,42 L28,52 L34,36 Z" fill="#8a7355" />
+    <!-- 岛上的小树 -->
+    <path d="M-24,8 L-30,-8 L-18,6 Z" fill="#2f6b31" />
+    <path d="M18,10 L12,-6 L25,8 Z" fill="#2f6b31" />
+    <!-- 浮岩碎块 -->
+    <path d="M-96,40 L-88,34 L-82,42 L-90,48 Z" fill="#7b6244" opacity="0.85" />
+    <path d="M92,44 L100,38 L106,46 L98,52 Z" fill="#7b6244" opacity="0.7" />
+    <path d="M-58,62 L-52,57 L-47,63 L-53,68 Z" fill="#8a7355" opacity="0.6" />
+  </g>
+
+  <!-- 小型浮空岛 -->
+  <g transform="translate(250,290) scale(0.55)">
+    <path
+      d="M-60,14 Q-34,-10 0,-14 Q36,-10 60,14 Q34,28 0,32 Q-34,28 -60,14 Z"
+      fill="#63a455"
+    />
+    <path d="M-60,14 Q-34,26 0,30 Q34,26 60,14 Q40,38 0,42 Q-40,38 -60,14 Z" fill="#7b6244" />
+  </g>
+
+  <!-- ===== 湖面 ===== -->
+  <path d="M0,500 L260,492 L520,506 L780,494 L1200,504 L1200,620 L0,620 Z" fill="url(#waterGrad)" />
+  <!-- 水面高光 -->
+  <g stroke="#ffffff" stroke-linecap="round" fill="none">
+    <path d="M120,524 Q190,520 260,525" stroke-width="2" opacity="0.45" />
+    <path d="M420,540 Q500,535 580,541" stroke-width="2.4" opacity="0.4" />
+    <path d="M760,522 Q840,518 920,524" stroke-width="2" opacity="0.45" />
+    <path d="M250,566 Q350,561 450,567" stroke-width="2.8" opacity="0.3" />
+    <path d="M640,574 Q730,570 820,576" stroke-width="2.4" opacity="0.3" />
+    <path d="M980,552 Q1050,548 1120,554" stroke-width="2" opacity="0.35" />
+    <path d="M60,590 Q150,586 240,592" stroke-width="2.6" opacity="0.25" />
+  </g>
+  <!-- 月影 -->
+  <ellipse cx="960" cy="540" rx="42" ry="7" fill="#fffdf3" opacity="0.35" />
+  <ellipse cx="960" cy="556" rx="26" ry="4" fill="#fffdf3" opacity="0.2" />
+
+  <!-- ===== 草地 ===== -->
+  <path
+    d="M0,600 Q180,578 380,596 Q600,616 820,594 Q1020,574 1200,598 L1200,800 L0,800 Z"
+    fill="url(#grassGrad)"
+  />
+  <!-- 草地质感纹理 -->
+  <g stroke="#2f6b31" stroke-width="2" stroke-linecap="round" opacity="0.35" fill="none">
+    <path d="M90,668 Q96,656 102,666" />
+    <path d="M150,690 Q157,677 163,688" />
+    <path d="M300,660 Q306,648 313,659" />
+    <path d="M520,700 Q527,687 534,699" />
+    <path d="M700,662 Q707,650 713,661" />
+    <path d="M880,692 Q887,679 894,690" />
+    <path d="M1040,664 Q1046,652 1053,663" />
+    <path d="M1120,710 Q1127,697 1134,709" />
+    <path d="M400,740 Q407,727 414,739" />
+    <path d="M640,752 Q647,739 654,751" />
+  </g>
+
+  <!-- 小路 -->
+  <path
+    d="M560,800 Q600,740 660,706 Q720,672 760,640 Q780,624 800,612"
+    stroke="#d9c79c"
+    stroke-width="26"
+    fill="none"
+    opacity="0.55"
+    stroke-linecap="round"
+  />
+
+  <!-- ===== 蒲公英/风元素花丛 ===== -->
+  <g transform="translate(180,660)">
+    <path d="M0,0 L0,-34" stroke="#3f7a3a" stroke-width="2" />
+    <circle cx="0" cy="-40" r="9" fill="#ffffff" opacity="0.9" />
+    <circle cx="0" cy="-40" r="4" fill="#e8f6d8" />
+    <g stroke="#ffffff" stroke-width="1" opacity="0.7">
+      <path d="M-9,-40 L-16,-45" />
+      <path d="M9,-40 L16,-46" />
+      <path d="M0,-49 L-3,-57" />
+      <path d="M0,-31 L-5,-24" />
+    </g>
+  </g>
+  <g transform="translate(232,684) scale(0.8)">
+    <path d="M0,0 L0,-30" stroke="#3f7a3a" stroke-width="2" />
+    <circle cx="0" cy="-35" r="8" fill="#ffffff" opacity="0.85" />
+    <circle cx="0" cy="-35" r="3.5" fill="#e8f6d8" />
+  </g>
+
+  <!-- 发光小花（提瓦特常见的发光植物） -->
+  <g fill="#9fe8d0">
+    <circle cx="430" cy="676" r="3" opacity="0.9" />
+    <circle cx="470" cy="704" r="2.4" opacity="0.75" />
+    <circle cx="880" cy="668" r="3" opacity="0.85" />
+    <circle cx="930" cy="700" r="2.2" opacity="0.7" />
+    <circle cx="1080" cy="684" r="2.8" opacity="0.8" />
+    <circle cx="330" cy="722" r="2.4" opacity="0.7" />
+  </g>
+
+  <!-- ===== 树木 ===== -->
+  <!-- 左侧大树 -->
+  <g transform="translate(120,600)">
+    <path d="M-9,0 L-6,-56 L8,-56 L10,0 Z" fill="#6b4f34" />
+    <path d="M-4,-40 Q-30,-32 -38,-16" stroke="#6b4f34" stroke-width="4" fill="none" />
+    <path d="M6,-46 Q30,-38 38,-22" stroke="#6b4f34" stroke-width="4" fill="none" />
+    <circle cx="-2" cy="-78" r="38" fill="#2f6b31" />
+    <circle cx="-30" cy="-58" r="26" fill="#37803a" />
+    <circle cx="28" cy="-64" r="30" fill="#2b5f2d" />
+    <circle cx="4" cy="-96" r="24" fill="#40933f" />
+  </g>
+
+  <!-- 右侧树 -->
+  <g transform="translate(1060,612)">
+    <path d="M-7,0 L-4,-44 L6,-44 L8,0 Z" fill="#6b4f34" />
+    <circle cx="0" cy="-62" r="30" fill="#2f6b31" />
+    <circle cx="-22" cy="-46" r="21" fill="#37803a" />
+    <circle cx="22" cy="-50" r="23" fill="#2b5f2d" />
+  </g>
+
+  <!-- 小灌木 -->
+  <g fill="#37803a">
+    <circle cx="330" cy="646" r="14" />
+    <circle cx="346" cy="640" r="10" />
+    <circle cx="812" cy="640" r="12" />
+    <circle cx="826" cy="636" r="9" />
+    <circle cx="600" cy="660" r="10" />
+  </g>
+
+  <!-- ===== 风元素旋涡与粒子（核心视觉亮点）===== -->
+  <g transform="translate(640,380)">
+    <circle cx="0" cy="0" r="80" fill="url(#anemoGlow)" />
+    <g fill="none" stroke-linecap="round">
+      <path
+        d="M-46,-10 Q-20,-40 14,-28 Q40,-18 32,8 Q26,28 4,26"
+        stroke="#8ff0d0"
+        stroke-width="3.4"
+        opacity="0.9"
+      />
+      <path
+        d="M-30,20 Q-8,-6 20,-2 Q38,2 34,20"
+        stroke="#c8f8e8"
+        stroke-width="2.2"
+        opacity="0.75"
+      />
+      <path d="M-14,-30 Q6,-46 26,-34" stroke="#e4fdf4" stroke-width="1.8" opacity="0.6" />
+    </g>
+    <!-- 风之粒子 -->
+    <g fill="#b6f5e0">
+      <circle cx="-58" cy="-26" r="2.6" opacity="0.9" />
+      <circle cx="52" cy="-32" r="2" opacity="0.7" />
+      <circle cx="44" cy="34" r="2.8" opacity="0.8" />
+      <circle cx="-40" cy="36" r="1.8" opacity="0.65" />
+      <circle cx="8" cy="-50" r="1.6" opacity="0.7" />
+      <circle cx="-70" cy="8" r="1.4" opacity="0.5" />
+      <circle cx="66" cy="4" r="1.5" opacity="0.55" />
+    </g>
+  </g>
+
+  <!-- 散布的风元素光点 -->
+  <g fill="#9fe8d0">
+    <circle cx="380" cy="420" r="2" opacity="0.6" />
+    <circle cx="860" cy="440" r="2.4" opacity="0.55" />
+    <circle cx="540" cy="330" r="1.8" opacity="0.5" />
+    <circle cx="760" cy="360" r="2.2" opacity="0.6" />
+    <circle cx="300" cy="500" r="1.6" opacity="0.45" />
+    <circle cx="940" cy="520" r="2" opacity="0.5" />
+  </g>
+
+  <!-- ===== 神之眼（悬浮在道路上空）===== -->
+  <g transform="translate(700,590)">
+    <ellipse cx="0" cy="16" rx="16" ry="4" fill="#000000" opacity="0.2" />
+    <circle cx="0" cy="0" r="30" fill="url(#visionGlow)" />
+    <!-- 菱形主体 -->
+    <g transform="rotate(45)">
+      <rect x="-9" y="-9" width="18" height="18" rx="3" fill="#d8f6ec" stroke="#2fa88c" stroke-width="2" />
+      <rect x="-4.5" y="-4.5" width="9" height="9" rx="2" fill="#3fd6b0" />
+    </g>
+    <!-- 金属挂环 -->
+    <path d="M-5,-13 Q0,-20 5,-13" stroke="#d9d2a8" stroke-width="2" fill="none" />
+    <!-- 高光 -->
+    <circle cx="-3" cy="-4" r="2" fill="#ffffff" opacity="0.9" />
+  </g>
+
+  <!-- ===== 标题 ===== -->
+  <g transform="translate(600,96)" text-anchor="middle">
+    <text
+      x="0"
+      y="0"
+      font-size="46"
+      font-weight="700"
+      fill="#ffffff"
+      opacity="0.95"
+      letter-spacing="10"
+      style="text-shadow:0 2px 8px rgba(0,0,0,0.35)"
+    >
+      原 神
+    </text>
+    <text x="0" y="30" font-size="15" fill="#d9f2ea" opacity="0.85" letter-spacing="5">
+      T E Y V A T
+    </text>
+  </g>
+
+  <!-- 底部装饰线 -->
+  <g opacity="0.5">
+    <path
+      d="M420,762 Q500,754 600,762 Q700,770 780,762"
+      stroke="#9fe8d0"
+      stroke-width="1.6"
+      fill="none"
+    />
+    <circle cx="600" cy="762" r="3" fill="#9fe8d0" />
+  </g>
+</svg>
