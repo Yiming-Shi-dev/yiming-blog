@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <!-- 黄昏天空 -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#1b2a6b"/>
+      <stop offset="28%"  stop-color="#4a5bb5"/>
+      <stop offset="55%"  stop-color="#e2708a"/>
+      <stop offset="78%"  stop-color="#ffb36b"/>
+      <stop offset="100%" stop-color="#ffd98a"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#ffc978"/>
+      <stop offset="35%"  stop-color="#e98a6a"/>
+      <stop offset="100%" stop-color="#3a4fa0"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#6b6f7a"/>
+      <stop offset="100%" stop-color="#2c2f38"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#ff5a4e"/>
+      <stop offset="100%" stop-color="#b31d24"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop offset="0%"  stop-color="#fff6d8"/>
+      <stop offset="45%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="volcano" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#e9edf5"/>
+      <stop offset="30%"  stop-color="#9fb0c8"/>
+      <stop offset="100%" stop-color="#5a6b86"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="haze"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+
+  <!-- 天空 -->
+  <rect width="1280" height="720" fill="url(#sky)"/>
+
+  <!-- 落日 -->
+  <circle cx="880" cy="330" r="190" fill="url(#sun)"/>
+  <circle cx="880" cy="330" r="62" fill="#fff3c4"/>
+
+  <!-- 远云 -->
+  <g opacity="0.5" filter="url(#haze)" fill="#ffd9c0">
+    <ellipse cx="300" cy="200" rx="240" ry="34"/>
+    <ellipse cx="1050" cy="170" rx="200" ry="26"/>
+    <ellipse cx="650" cy="250" rx="320" ry="30"/>
+  </g>
+
+  <!-- 雪山火山（La Gran Caldera） -->
+  <path d="M0,360 L180,250 L300,300 L470,150 L560,200 L640,360 Z" fill="url(#volcano)"/>
+  <path d="M470,150 L500,180 L480,185 L520,215 L440,215 L470,150 Z" fill="#ffffff" opacity="0.9"/>
+  <path d="M300,300 L330,325 L310,328 L345,355 L270,355 L300,300 Z" fill="#ffffff" opacity="0.75"/>
+
+  <!-- 远山（峡谷红岩） -->
+  <path d="M600,360 L720,240 L800,300 L900,220 L1010,320 L1120,270 L1280,360 Z" fill="#a8553f" opacity="0.85"/>
+  <path d="M900,220 L930,250 L905,255 L940,290 L860,290 L900,220 Z" fill="#d98a5a" opacity="0.7"/>
+
+  <!-- 海面 -->
+  <rect x="0" y="360" width="1280" height="120" fill="url(#sea)"/>
+  <g opacity="0.55" stroke="#fff2c0" stroke-width="2">
+    <line x1="820" y1="380" x2="940" y2="380"/>
+    <line x1="840" y1="400" x2="920" y2="400"/>
+    <line x1="855" y1="420" x2="905" y2="420"/>
+  </g>
+  <!-- 海鸟 -->
+  <g stroke="#2b2f45" stroke-width="2.5" fill="none" opacity="0.7">
+    <path d="M180,180 q10,-10 20,0 q10,-10 20,0"/>
+    <path d="M250,210 q8,-8 16,0 q8,-8 16,0"/>
+    <path d="M1120,230 q9,-9 18,0 q9,-9 18,0"/>
+  </g>
+
+  <!-- 沙漠远景 -->
+  <path d="M0,470 Q200,440 420,470 T900,470 T1280,470 L1280,560 L0,560 Z" fill="#d9a86a"/>
+  <path d="M0,500 Q300,480 640,505 T1280,500 L1280,600 L0,600 Z" fill="#c08a4e"/>
+
+  <!-- 仙人掌 -->
+  <g fill="#3f7a4a">
+    <path d="M120,560 v-70 a10,10 0 0,1 20,0 v70 Z"/>
+    <path d="M130,520 h-18 a9,9 0 0,0 0,18 h18 Z"/>
+    <path d="M130,510 h20 a9,9 0 0,1 0,18 h-20 Z"/>
+    <path d="M1120,560 v-58 a9,9 0 0,1 18,0 v58 Z"/>
+    <path d="M1129,532 h-16 a8,8 0 0,0 0,16 h16 Z"/>
+  </g>
+
+  <!-- 沿海公路 -->
+  <path d="M0,720 L420,560 L900,560 L1280,640 L1280,720 Z" fill="url(#road)"/>
+  <!-- 路中线 -->
+  <g stroke="#ffd34d" stroke-width="6" stroke-dasharray="34 26" opacity="0.9">
+    <line x1="200" y1="690" x2="1280" y2="600"/>
+  </g>
+  <!-- 路肩 -->
+  <path d="M420,560 L900,560 L1280,640" fill="none" stroke="#e8e2d0" stroke-width="4" opacity="0.6"/>
+
+  <!-- 红色超跑（Mercedes-AMG One 风格侧影） -->
+  <g transform="translate(560,548)">
+    <!-- 车身阴影 -->
+    <ellipse cx="120" cy="78" rx="150" ry="14" fill="#000" opacity="0.35"/>
+    <!-- 车尾 -->
+    <path d="M10,60 L10,44 C30,40 55,38 80,38 L260,38 C285,38 300,42 310,48 L330,48 C340,48 348,54 348,64 C348,74 340,78 330,78 L20,78 C12,78 8,72 10,60 Z" fill="url(#car)"/>
+    <!-- 座舱 -->
+    <path d="M120,38 L140,14 C150,8 200,8 215,10 L250,20 C262,24 270,32 275,38 Z" fill="#1d2230"/>
+    <!-- 车窗高光 -->
+    <path d="M150,20 L210,14 L240,26 L160,30 Z" fill="#7fd4ff" opacity="0.55"/>
+    <!-- 尾翼 -->
+    <path d="M12,40 L60,40 L60,34 L12,34 Z" fill="#8c1418"/>
+    <!-- 轮拱 -->
+    <circle cx="90" cy="76" r="30" fill="#14161c"/>
+    <circle cx="255" cy="76" r="30" fill="#14161c"/>
+    <!-- 轮毂 -->
+    <circle cx="90" cy="76" r="16" fill="#c9ccd6"/>
+    <circle cx="255" cy="76" r="16" fill="#c9ccd6"/>
+    <circle cx="90" cy="76" r="6" fill="#5a5f6e"/>
+    <circle cx="255" cy="76" r="6" fill="#5a5f6e"/>
+    <!-- 车灯 -->
+    <path d="M325,54 L345,56 L344,62 L324,60 Z" fill="#fff6c0"/>
+    <!-- 尾灯 -->
+    <path d="M12,56 L26,56 L26,62 L12,62 Z" fill="#ff3b30"/>
+    <!-- 侧裙高光 -->
+    <path d="M40,74 L315,72" stroke="#ff9a8f" stroke-width="2" opacity="0.7"/>
+  </g>
+
+  <!-- 速度线 -->
+  <g stroke="#ffffff" stroke-width="3" opacity="0.45" stroke-linecap="round">
+    <line x1="380" y1="600" x2="520" y2="600"/>
+    <line x1="350" y1="625" x2="500" y2="625"/>
+    <line x1="400" y1="650" x2="540" y2="650"/>
+  </g>
+
+  <!-- 标题 -->
+  <text x="80" y="110" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="66" font-weight="900" fill="#ffffff" letter-spacing="4">FORZA</text>
+  <text x="82" y="158" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="34" font-weight="700" fill="#ffd166" letter-spacing="10">HORIZON 5</text>
+  <text x="84" y="192" font-family="Arial, 'Microsoft YaHei', sans-serif" font-size="20" fill="#ffffff" opacity="0.85" letter-spacing="6">MEXICO</text>
+</svg>
